@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Use GitHub's private vulnerability reporting on this repository, or email the maintainer at YOUR-EMAIL. Expect an acknowledgement within 7 days.
+Please do not open a public issue. Use GitHub's private vulnerability reporting on this repository, or email the maintainer at santiii.dev@proton.me. Expect an acknowledgement within 7 days.
 
 ## Scope highlights
 
