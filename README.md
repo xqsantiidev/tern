@@ -1,53 +1,36 @@
-# Tern (working name)
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-> Your internship search, organized. Discover listings, track every application, send approved outreach, and learn from your own results. Built for every major.
+## Getting Started
 
-**Status:** pre-alpha. Follow the [roadmap](docs/ROADMAP.md).
-
-<!-- Replace with a hero GIF once Week 3 ships -->
-
-## Why this exists
-
-Most students juggle spreadsheets, email threads and half-remembered deadlines. Existing trackers handle the list; outreach tools are built for sales volume. Tern puts four jobs on one timeline per company:
-
-1. **Discover** internships from public sources (tech and non-tech).
-2. **Track** applications with a deadline-first Today view.
-3. **Reach out** to people with a human-approved, rate-limited email flow.
-4. **Learn** from your own data, with honest statistics instead of vibes.
-
-## Principles
-
-- Nothing is sent, changed or deleted on your behalf without a visible, reversible approval step.
-- Least-privilege access. Your data is exportable and deletable at any time.
-- AI is optional and post-v1; when it lands it is bring-your-own-key and only uses facts you provided.
-- Accessible, fast, and animated with purpose.
-
-## Planned features
-
-Listings feed with closing-soon flags, CSV import of an existing tracker, Kanban and calendar, reminders and digests, resume versions, Gmail outreach with approval queue, reply detection, warm-path suggestions, interview and offer tools, analytics with confidence intervals, read-only share links, instant demo mode.
-
-## Tech
-
-Next.js, TypeScript, Tailwind, shadcn/ui, Motion, Postgres with Drizzle, Auth.js, Vitest, Playwright. Details in `docs/adr/`.
-
-## Quick start
+First, run the development server:
 
 ```bash
-git clone <your-repo-url> && cd tern
-cp .env.example .env.local
-docker compose up -d        # Postgres + local mail catcher
-bash scripts/bootstrap.sh   # scaffolds the Next.js app (first run only)
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Project management
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-Run `bash scripts/seed-github-issues.sh` once (needs the GitHub CLI, signed in) to create labels, one milestone per week and about 80 starter issues.
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-## Contributing
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECURITY.md).
+## Learn More
 
-## License
+To learn more about Next.js, take a look at the following resources:
 
-MIT. See [LICENSE](LICENSE).
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
