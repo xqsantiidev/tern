@@ -176,7 +176,7 @@ Priority: **M** must (v1), **S** should (v1 if time), **C** could (after v1).
 - DIS-2 (M) Search and filters: term, field, location, remote, paid, sponsorship, posted date.
 - DIS-3 (M) Save to pipeline in one action (creates an application in Interested, keeps a link to the listing).
 - DIS-4 (S) Saved searches with daily or weekly digest alerts.
-- DIS-5 (S) Freshness checker and a "possibly closed" flag.
+- DIS-5 (S) Freshness checker, a "possibly closed" flag, and a "closing soon" flag for listings whose `closes_at` falls inside a user-set window.
 - DIS-6 (C) Season forecast from historical posting dates.
 
 ### Tracking
@@ -185,8 +185,9 @@ Priority: **M** must (v1), **S** should (v1 if time), **C** could (after v1).
 - TRK-3 (M) Table, Kanban, calendar and Today views over the same data.
 - TRK-4 (M) Reminders with snooze; email digest at a chosen local time.
 - TRK-5 (M) Duplicate detection warning on create.
-- TRK-6 (S) Quick add from a pasted URL (SSRF-safe).
+- TRK-6 (S) Quick add from a pasted URL (SSRF-safe), plus a drag-to-bookmarks bookmarklet that captures the listing URL from the current tab.
 - TRK-7 (S) `.ics` export for deadlines and interviews.
+- TRK-8 (S) CSV/spreadsheet import of an existing tracker: column mapping, dry-run preview with per-row errors, duplicate detection, and an undoable single batch.
 
 ### Documents
 - DOC-1 (M) Resume and cover-letter versions linked to applications.
@@ -199,7 +200,7 @@ Priority: **M** must (v1), **S** should (v1 if time), **C** could (after v1).
 - OUT-4 (M) Daily cap (default 20), randomized spacing, suppression list, 10 to 20 second undo window.
 - OUT-5 (M) Reply sync by thread; a reply cancels pending follow-ups.
 - OUT-6 (S) Follow-up sequences (initial plus up to two follow-ups), each approved before queuing.
-- OUT-7 (S) Bring-your-own-key AI drafts using only user-provided facts, with visible sources.
+- OUT-7 (C, post-v1) Optional bring-your-own-key AI drafts from user-provided facts only, with visible sources. Deferred: templates with hard variable checks ship first and cover the same job without the fact-checking risk.
 - OUT-8 (C) Outlook and Microsoft 365 support.
 
 ### Network
@@ -326,7 +327,7 @@ Forward moves are free; backward moves require confirmation and are logged.
 - Term inferred from title and description (for example "Summer 2027"); unknown stays null.
 - Field mapping from source categories to the app taxonomy: Computer Science, Engineering, Biology and Life Sciences, Business, Finance, Health, Education, Arts and Media, Public Service, Other.
 
-**Freshness:** a daily job rechecks active listings older than N days; a 404 or closed-page marker sets `possibly_closed`; the user can always override.
+**Freshness:** a daily job rechecks active listings older than N days; a 404 or closed-page marker sets `possibly_closed`; a listing whose `closes_at` falls inside the user's closing-soon window (default 7 days) is flagged `closing_soon`. Both flags are advisory, never a status change, and the user can always override.
 
 ---
 
@@ -353,7 +354,7 @@ Forward moves are free; backward moves require confirmation and are logged.
 
 **Storage minimization:** by default store headers, snippet and classification only; full bodies only if the user opts in. Logs contain no tokens or bodies.
 
-**AI drafting rules:** inputs limited to resume text, contact notes, listing text and the template; every personalized sentence carries a hoverable source reference; missing facts become visible placeholders; a post-check rejects drafts containing company or person facts not present in the provided context.
+**AI drafting rules (post-v1, OUT-7 only):** these apply if and when AI drafts ship. Inputs limited to resume text, contact notes, listing text and the template; every personalized sentence carries a hoverable source reference; missing facts become visible placeholders; a post-check rejects drafts containing company or person facts not present in the provided context. Until then, composing is manual or template-based, and every AI feature must still have a manual path (rule 6).
 
 ---
 
@@ -469,7 +470,7 @@ Pin exact versions when installing and verify against official docs. Notes refle
 - **Auth:** Auth.js (installed as `next-auth@beta` by the bootstrap script; confirm the current package and version) with Google first. Keep sign-in scopes separate from Gmail scopes.
 - **Jobs:** Inngest or Trigger.dev for retries and step functions; Vercel Cron or GitHub Actions acceptable at first.
 - **App email:** Resend (digests, reminders). Gmail API is only for the user's own outreach.
-- **AI:** Vercel AI SDK behind a project-owned `LLMProvider` interface; bring-your-own-key.
+- **AI (post-v1 only; see OUT-7):** Vercel AI SDK behind a project-owned `LLMProvider` interface; bring-your-own-key. Nothing in Weeks 0 to 14 depends on this.
 - **Files:** Supabase Storage, Cloudflare R2 or UploadThing.
 - **Quality:** Vitest, Playwright, axe-core, ESLint, Prettier, Zod at every boundary, Sentry.
 - **Hosting:** Vercel plus Neon or Supabase free tiers; Docker Compose for self-hosting.
@@ -497,7 +498,7 @@ Libraries the bootstrap script installs: `motion`, `zod`, `drizzle-orm`, `postgr
 
 Each week ends with a 15 to 30 second recorded clip of the feature working (used for the README and demo). A week is done only when its definition of done is true.
 
-**If behind, cut in this order:** Week 10 CS module; extra sources beyond USAJOBS; season forecast and share links; relationship graph and mock interviewer.
+**If behind, cut in this order:** AI drafting (already deferred to post-v1; do not pull it forward); Week 10 CS module; extra sources beyond USAJOBS; season forecast and share links; relationship graph and mock interviewer.
 
 ### Week 0: Foundation and design system
 Build: scaffold Next.js, Tailwind, shadcn/ui, Drizzle; add Vitest, Playwright, axe, lint-staged, commitlint; wire `design/tokens.css` and `design/motion.ts` into `src/`; page-transition shell, global focus ring, light and dark themes; README vision and architecture placeholder.
@@ -509,7 +510,7 @@ Polish: sidebar collapse animation, route fade-slide, skeleton screens.
 Done when: a new user can sign in, onboard and land on an empty Today page; ownership tests prove user A cannot read or write user B's rows.
 
 ### Week 2: Applications core
-Build: status model (Interested, Preparing, Applied, Online assessment, Phone screen, Interview, Offer, Accepted, Rejected, Withdrawn; Ghosted derived); CRUD with Zod; table view with sort, filter and column chooser; detail drawer with timeline (every change writes an event); duplicate warning; quick add from pasted URL (SSRF-safe).
+Build: status model (Interested, Preparing, Applied, Online assessment, Phone screen, Interview, Offer, Accepted, Rejected, Withdrawn; Ghosted derived); CRUD with Zod; table view with sort, filter and column chooser; detail drawer with timeline (every change writes an event); duplicate warning; quick add from pasted URL (SSRF-safe) and its bookmarklet variant; CSV/spreadsheet import with column mapping, dry-run preview and an undoable batch (stretch: drop the import to Week 3 if the week slips).
 Done when: 50 seeded applications render with interactions under 100 ms; keyboard-only add and edit works.
 
 ### Week 3: Kanban, Today view, reminders
@@ -522,7 +523,7 @@ Build: adapter interface, runner and `source_runs`; adapters for Simplify/Pitt C
 Done when: two full runs produce no duplicates; a broken source fails alone; the Inbox loads in under a second for 5,000 listings.
 
 ### Week 5: All majors, search, alerts
-Build: USAJOBS adapter (free key, identifying User-Agent, internship and Pathways); Adzuna adapter with caching; field taxonomy and mapping; full-text plus trigram search; saved searches and digests; freshness checker and `possibly_closed`.
+Build: USAJOBS adapter (free key, identifying User-Agent, internship and Pathways); Adzuna adapter with caching; field taxonomy and mapping; full-text plus trigram search; saved searches and digests; freshness checker with `possibly_closed` and `closing_soon`.
 Done when: a biology profile and a CS profile see meaningfully different feeds.
 
 ### Week 6: Documents and profile
@@ -538,8 +539,8 @@ Build: `users.watch` with Pub/Sub push endpoint (verified); sync from stored `hi
 Done when: at least 90% correct on a labeled sample of about 30 emails; zero follow-ups sent after a reply in tests.
 
 ### Week 9: Contacts, warm paths, sequences
-Build: contacts CRM and interactions; CSV import of the user's own connections export; warm-path suggestions with explainable score; follow-up sequences with per-step approval; bring-your-own-key AI drafts with sources and a fact checker; bounce handling.
-Done when: a contact who already replied cannot enter a cold sequence; AI drafts never contain facts absent from the provided context.
+Build: contacts CRM and interactions; CSV import of the user's own connections export; warm-path suggestions with explainable score; follow-up sequences with per-step approval; bounce handling.
+Done when: a contact who already replied cannot enter a cold sequence, and a bounced address never receives another send.
 
 ### Week 10: Interview and offer toolkit
 Build: interview rounds, prep checklist, thank-you templates; STAR story bank; question bank; optional mock interviewer; CS module plugin (coding log, online-assessment notes); offer comparison with weighted matrix and deadline countdown.

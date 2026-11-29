@@ -19,12 +19,12 @@ Most students juggle spreadsheets, email threads and half-remembered deadlines. 
 
 - Nothing is sent, changed or deleted on your behalf without a visible, reversible approval step.
 - Least-privilege access. Your data is exportable and deletable at any time.
-- AI is optional, bring-your-own-key, and only uses facts you provided.
+- AI is optional and post-v1; when it lands it is bring-your-own-key and only uses facts you provided.
 - Accessible, fast, and animated with purpose.
 
 ## Planned features
 
-Listings feed, Kanban and calendar, reminders and digests, resume versions, Gmail outreach with approval queue, reply detection, warm-path suggestions, interview and offer tools, analytics with confidence intervals, read-only share links, instant demo mode.
+Listings feed with closing-soon flags, CSV import of an existing tracker, Kanban and calendar, reminders and digests, resume versions, Gmail outreach with approval queue, reply detection, warm-path suggestions, interview and offer tools, analytics with confidence intervals, read-only share links, instant demo mode.
 
 ## Tech
 
